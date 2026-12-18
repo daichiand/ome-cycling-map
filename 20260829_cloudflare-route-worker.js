@@ -28,7 +28,7 @@ export default {
     try {
       const { start, end } = await request.json();
       if (!validPoint(start) || !validPoint(end)) return response({ error: "Invalid start or end" }, 400, headers);
-      const upstream = await fetch("https://api.openrouteservice.org/v2/directions/driving-car/geojson", {
+      const upstream = await fetch("https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson", {
         method: "POST",
         headers: { Authorization: env.ORS_API_KEY, "Content-Type": "application/json" },
         body: JSON.stringify({ coordinates: [[Number(start.lng), Number(start.lat)], [Number(end.lng), Number(end.lat)]] })
